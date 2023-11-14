@@ -1,0 +1,11 @@
+HW 3
+4. 5/5: We wanted an array of just the Ints
+5. 8/10: Remember in order for something to be type Character you have to use type annotation
+6. 10/10
+23/30
+
+HW 4
+1. 5/10: We wanted the theshold to be passed in as a parameter and for the function to return a string
+2. 10/10
+3. 10/10
+25/30

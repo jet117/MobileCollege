@@ -12,7 +12,15 @@
 
 //Your code here:
 
-
+class Car{
+    var color: String
+    var model: String
+    
+    init(color: String, model: String){
+        self.color = color
+        self.model = model
+    }
+}
 
 
 
@@ -25,10 +33,14 @@
 
 // Your Code here:
 
-
-
-
-
+class Truck: Car {
+    var drivetrain: String
+        
+    init(color: String, model: String, drivetrain: String) {
+        self.drivetrain = drivetrain
+        super.init(color: color, model: model)
+    }
+}
 
 /*
  3. Create a Protocol called Vehicle with a function drive
@@ -38,7 +50,9 @@
 
 // Your Code here:
 
-
+protocol Vehicle{
+    func drive()
+}
 
 
 /*
@@ -48,9 +62,11 @@
  */
 // Your code here:
 
-
-
-
+extension Car: Vehicle{
+    func drive() {
+        print("Driving")
+    }
+}
 
 /*
  
@@ -58,6 +74,13 @@
  */
 // Your code here:
 
+struct Boat: Vehicle{
+    func drive() {
+        print("Sailing")
+    }
+    var size: String
+    var type: String
+}
 
 
 /*
@@ -65,7 +88,10 @@
  */
 // Your code here:
 
-
+enum vehicleClass{
+    case Car(String)
+    case Boat(String)
+}
 
 
 
@@ -75,11 +101,22 @@
 
 // Your code here:
 
+let myVehicle = vehicleClass.Car("camry")
 
+switch myVehicle{
+case .Car(let ):
+    Car.drive()
+case .Boat(let ):
+    Boat.drive()
+}
+
+// confused about this one
 
 // 8a. Create a Protocol automobile with at least 1 method
 
-
+protocol Automobile{
+    func driving()
+}
 
 
 
@@ -89,7 +126,11 @@
 
 // 8b. Create a Protocol Car with with at least 1 property and 2 methods
 
-
+protocol newCar{
+    var type: String { get set }
+    func engine()
+    func door()
+}
 
 
 
@@ -99,7 +140,27 @@
 
 // 9. Creat a class Truck that conforms to both Car and Automobile
 
-
+class newTruck: Automobile, newCar{
+    var color: String
+    var type: String
+    
+    init(color: String, type: String){
+        self.color = color
+        self.type = type
+    }
+    
+    func engine() {
+        print("Engine is on")
+    }
+    
+    func driving() {
+        print("Vehicle is moving")
+    }
+    
+    func door() {
+        print("Check the doors")
+    }
+}
 
 
 
@@ -109,7 +170,17 @@
 
 // 10a. Create a class Boat with at least 1 property and 1 function NOT defined in the automobile protocol
 
-
+class boat: Automobile{
+    var type: String
+    
+    init(type: String){
+        self.type = type
+    }
+    
+    func sailDown() {
+        print("Sail down")
+    }
+}
 
 
 
@@ -120,3 +191,8 @@
 
 // 10b. Extend the class Boat to conform to the automobile protocol
 
+extension boat: Automobile{
+    func driving() {
+        print("Sailing")
+    }
+}
